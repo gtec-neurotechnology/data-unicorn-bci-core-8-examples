@@ -1,0 +1,354 @@
+# Unicorn BCI Core-8 EEG Datasets
+
+This repository contains a collection of EEG datasets recorded with the [Unicorn BCI Core-8](https://www.gtec.at/product/unicorn-bci-core-8-eeg-device-for-high-quality/), a wireless 8-channel EEG amplifier. The [Unicorn BCI Core-4 Headband](https://www.gtec.at/product/unicorn-bci-core-4-headband/) uses the exact same amplifier core; only the electrode count, placement, and form factor differ between the two devices.
+
+All datasets were recorded from **8 EEG channels (Fz, C3, Cz, C4, Pz, PO7, POz, PO8) at a sampling rate of 250 Hz**, with the right mastoid used as the ground (GND) electrode. The [g.SAHARA Hybrid electrodes](https://www.gtec.at/product/gsahara-hybrid-eeg-electrodes/) were used without gel, and recordings were performed in an office environment.
+
+<p align="center">
+  <img src="Images/Misc/Unicorn_BCI_Core-8_LightMode.png#gh-light-mode-only"
+       alt="Electrode Montage"
+       width="75%">
+  <img src="Images/Misc/Unicorn_BCI_Core-8_DarkMode.png#gh-dark-mode-only"
+       alt="Electrode Montage"
+       width="75%">
+</p>
+
+## Contents
+
+- [Hardware](#hardware)
+- [Data Format](#data-format)
+- [Datasets](#datasets)
+- [Resting-State EEG](#resting-state-eeg)
+- [Auditory Onset Paradigm (AEPOnset)](#auditory-onset-paradigm-aeponset)
+- [Auditory Oddball Paradigm (AEPOddball)](#auditory-oddball-paradigm-aepoddball)
+- [Visual Onset Paradigm (VEPOnset)](#visual-onset-paradigm-veponset)
+- [Visual Pattern-Reversal Paradigm (VEPReversal)](#visual-pattern-reversal-paradigm-vepreversal)
+- [Visual Spatial Frequency Paradigm (VEPSpatialFrequency)](#visual-spatial-frequency-paradigm-vepspatialfrequency)
+
+## Hardware
+
+The [Unicorn BCI Core-8](https://www.gtec.at/product/unicorn-bci-core-8-eeg-device-for-high-quality/) and [Unicorn BCI Core-4 Headband](https://www.gtec.at/product/unicorn-bci-core-4-headband/) are built around the same amplifier, so their core specifications are identical:
+
+- 24-bit resolution, DC-coupled analog inputs
+- 250 Hz sampling rate per channel (1000 Hz optional on the Core-8, e.g. for ECG/EMG)
+- Bluetooth 5 wireless transmission
+- ±150 mV input sensitivity, >1 GΩ input impedance
+- 6+ hours of battery life
+
+They differ only in channel count and form factor:
+
+- **Unicorn BCI Core-8**: 8-channel amplifier (23 g), compatible with hybrid dry/wet electrodes (g.SAHARA) as well as gold-cup electrodes, ~2.7 h full USB charge
+- **Unicorn BCI Core-4 Headband**: 4-channel, gel-free headband with dry electrodes positioned over the parietal region for fast, comfortable setup.
+
+Full technical details, assembly instructions, electrode information, and safety notes are available in the official [Unicorn BCI Core-8 user manual](https://github.com/unicorn-bi/Unicorn-BCI-Core-8).
+
+## Data Format
+
+All recordings were captured using the [Unicorn BCI Core Recorder](https://github.com/unicorn-bi/Unicorn-BCI-Core-Recorder) and are provided in both **CSV** and **BDF** file formats, each available as:
+
+- **Raw**: no filtering applied; signals are DC-coupled.
+- **Preprocessed**: digitally filtered using a 0.5-30 Hz bandpass filter and a cascading 50 Hz notch filter.
+
+Note: the figures throughout this repository instead use a wider 0.5-40 Hz bandpass (with the same cascading 50 Hz notch filter) for visualization. This is intentional, not a typo, and is distinct from the 0.5-30 Hz filtering applied to the preprocessed files provided.
+
+## Datasets
+
+| Dataset | Description |
+| --- | --- |
+| [`rEEGEyesOpen`](#resting-state-eeg) | Resting-state EEG recorded during an eyes-open condition |
+| [`rEEGEyesClosed`](#resting-state-eeg) | Resting-state EEG recorded during an eyes-closed condition |
+| [`AEPOnset`](#auditory-onset-paradigm-aeponset) | Auditory paradigm in which a 50 ms, 1000 Hz beep is played |
+| [`AEPOddball`](#auditory-oddball-paradigm-aepoddball) | Auditory oddball paradigm with target (50 ms, 1000 Hz) and non-target (50 ms, 500 Hz) beeps |
+| [`VEPOnset`](#visual-onset-paradigm-veponset) | Visual paradigm in which a checkerboard pattern is shown |
+| [`VEPReversal`](#visual-pattern-reversal-paradigm-vepreversal) | Classic visual pattern-reversal paradigm, checkerboard reversing at 1 Hz |
+| [`VEPSpatialFrequency`](#visual-spatial-frequency-paradigm-vepspatialfrequency) | Visual paradigm using checkerboards of varying spatial frequency |
+
+---
+
+## Resting-State EEG
+
+Both the eyes-open and eyes-closed recordings are 5 minutes long. For visualization, the raw data were filtered from 0.5 to 40 Hz with a cascading 50 Hz notch filter.
+
+In both Example 1 plots, the trace visibly swings in at the start: this is the filter's step response, an expected transient as it settles in, not a physiological event.
+
+Theta bursts (4-8 Hz) are visible at Fz in both examples: around 3 s in Example 1, and between 294 and 297 s in Example 2. As expected, alpha oscillations (8-12 Hz) are also more abundant during the eyes-closed condition.
+
+<p align="center">
+  <img src="Images/EyesOpenClosed/EyesOpen_Example1_LightMode.svg#gh-light-mode-only"
+       alt="Eyes Open, Example 1"
+       width="90%">
+  <img src="Images/EyesOpenClosed/EyesOpen_Example1_DarkMode.svg#gh-dark-mode-only"
+       alt="Eyes Open, Example 1"
+       width="90%">
+</p>
+
+<p align="center">
+  <img src="Images/EyesOpenClosed/EyesOpen_Example2_LightMode.svg#gh-light-mode-only"
+       alt="Eyes Open, Example 2"
+       width="90%">
+  <img src="Images/EyesOpenClosed/EyesOpen_Example2_DarkMode.svg#gh-dark-mode-only"
+       alt="Eyes Open, Example 2"
+       width="90%">
+</p>
+
+<p align="center">
+  <img src="Images/EyesOpenClosed/EyesClosed_Example1_LightMode.svg#gh-light-mode-only"
+       alt="Eyes Closed, Example 1"
+       width="90%">
+  <img src="Images/EyesOpenClosed/EyesClosed_Example1_DarkMode.svg#gh-dark-mode-only"
+       alt="Eyes Closed, Example 1"
+       width="90%">
+</p>
+
+<p align="center">
+  <img src="Images/EyesOpenClosed/EyesClosed_Example2_LightMode.svg#gh-light-mode-only"
+       alt="Eyes Closed, Example 2"
+       width="90%">
+  <img src="Images/EyesOpenClosed/EyesClosed_Example2_DarkMode.svg#gh-dark-mode-only"
+       alt="Eyes Closed, Example 2"
+       width="90%">
+</p>
+
+The power spectrum was computed using Welch's method (5 s window, 0.5 s step size, giving a frequency resolution of 0.2 Hz) on the unfiltered data, and is shown from -10 to 30 dB over 0 to 40 Hz.
+
+At Fz, both theta and alpha (8-12 Hz) activity are present in the eyes-open and eyes-closed conditions. As expected, alpha power is much stronger with eyes closed across all channels, and theta power is likewise increased.
+
+<p align="center">
+  <img src="Images/EyesOpenClosed/PowerSpectrum_LightMode.svg#gh-light-mode-only"
+       alt="Resting-State Power Spectrum"
+       width="85%">
+  <img src="Images/EyesOpenClosed/PowerSpectrum_DarkMode.svg#gh-dark-mode-only"
+       alt="Resting-State Power Spectrum"
+       width="85%">
+</p>
+
+---
+
+## Auditory Onset Paradigm (AEPOnset)
+
+- **Stimulus:** 50 ms, 1000 Hz beep
+- **Trials:** 50
+- **ISI:** 1.15-1.85 s
+- **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
+- **Epoch:** -0.1 to 0.7 s relative to stimulus onset
+- **Averaging:** across all trials
+
+In auditory paradigms such as this one, the evoked potential is typically recorded at fronto-central electrodes such as Fz or Cz, referenced against the mastoid. It consists of a P1-N1-P2 complex, visible below at Fz.
+
+<p align="center">
+  <img src="Images/AEPOnset/AEP_Fz_LightMode.svg#gh-light-mode-only"
+       alt="AEP Onset, Fz"
+       width="65%">
+  <img src="Images/AEPOnset/AEP_Fz_DarkMode.svg#gh-dark-mode-only"
+       alt="AEP Onset, Fz"
+       width="65%">
+</p>
+
+This P1-N1-P2 complex is visible across the fronto-central channels Fz, C3, Cz, and C4, as shown in the topography below.
+
+<p align="center">
+  <img src="Images/AEPOnset/AEP_Topo_LightMode.svg#gh-light-mode-only"
+       alt="AEP Onset, Topography"
+       width="85%">
+  <img src="Images/AEPOnset/AEP_Topo_DarkMode.svg#gh-dark-mode-only"
+       alt="AEP Onset, Topography"
+       width="85%">
+</p>
+
+---
+
+## Auditory Oddball Paradigm (AEPOddball)
+
+In an oddball paradigm, a frequent "non-target" stimulus is interspersed with a rare "target" stimulus that the participant must attend to. Because the target is infrequent and behaviorally relevant, it evokes an additional late positive component, the P300, on top of the earlier sensory response. The trial window below shows an example of the target and non-target beeps used in this paradigm.
+
+<p align="center">
+  <img src="Images/AEPOddball/AEPOddball_Paradigm_LightMode.png#gh-light-mode-only"
+       alt="AEP Oddball, Paradigm"
+       width="45%">
+  <img src="Images/AEPOddball/AEPOddball_Paradigm_DarkMode.png#gh-dark-mode-only"
+       alt="AEP Oddball, Paradigm"
+       width="45%">
+</p>
+
+- **Target:** 50 ms, 1000 Hz beep, 30 trials
+- **Non-target:** 50 ms, 500 Hz beep, 210 trials
+- **ISI:** 0.4-0.6 s
+- **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
+- **Epoch:** -0.1 to 0.7 s relative to stimulus onset
+- **Averaging:** across all trials, separately for target and non-target
+
+For an oddball paradigm, the target is expected to evoke the same early P1-N1-P2 complex as the non-target, followed by a P3 (P300) that is much reduced or absent for the non-target. At Fz, this is exactly what is seen below: a clear P3 for the target that is largely missing for the non-target.
+
+<p align="center">
+  <img src="Images/AEPOddball/AEPOddball_Fz_LightMode.svg#gh-light-mode-only"
+       alt="AEP Oddball, Fz"
+       width="65%">
+  <img src="Images/AEPOddball/AEPOddball_Fz_DarkMode.svg#gh-dark-mode-only"
+       alt="AEP Oddball, Fz"
+       width="65%">
+</p>
+
+This P3 (P300) response for the target, and its near-absence for the non-target, is visible across the fronto-central channels Fz, C3, Cz, and C4, as shown in the topography below.
+
+<p align="center">
+  <img src="Images/AEPOddball/AEPOddball_Topo_LightMode.svg#gh-light-mode-only"
+       alt="AEP Oddball, Topography"
+       width="85%">
+  <img src="Images/AEPOddball/AEPOddball_Topo_DarkMode.svg#gh-dark-mode-only"
+       alt="AEP Oddball, Topography"
+       width="85%">
+</p>
+
+---
+
+## Visual Onset Paradigm (VEPOnset)
+
+- **Stimulus:** checkerboard pattern shown for 150 ms
+- **Trials:** 50
+- **ISI:** 0.6-0.8 s
+- **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
+- **Epoch:** -0.1 to 0.7 s relative to stimulus onset
+- **Averaging:** across all trials
+
+For pattern-onset paradigms like this one, the evoked potential is expected at more posterior and occipital channels, especially POz or Oz (Oz was not recorded in this montage), and typically consists of a C1 (positive, around 75 ms), C2 (negative, around 100 ms), and C3 (positive, around 200 ms). The image below shows POz, referenced against the right mastoid.
+
+<p align="center">
+  <img src="Images/VEPOnset/VEPOnset_POz_LightMode.svg#gh-light-mode-only"
+       alt="VEP Onset, POz"
+       width="65%">
+  <img src="Images/VEPOnset/VEPOnset_POz_DarkMode.svg#gh-dark-mode-only"
+       alt="VEP Onset, POz"
+       width="65%">
+</p>
+
+The potential is typically shown for POz or Oz bipolar referenced against Fz, which is the case in the second image below. This makes the evoked potential more distinct, as can be seen below.
+
+<p align="center">
+  <img src="Images/VEPOnset/VEPOnset_POz-Fz_LightMode.svg#gh-light-mode-only"
+       alt="VEP Onset, POz-Fz"
+       width="65%">
+  <img src="Images/VEPOnset/VEPOnset_POz-Fz_DarkMode.svg#gh-dark-mode-only"
+       alt="VEP Onset, POz-Fz"
+       width="65%">
+</p>
+
+The topography plot below is again referenced against the right mastoid, just like the first (POz) image above.
+
+<p align="center">
+  <img src="Images/VEPOnset/VEPOnset_Topo_LightMode.svg#gh-light-mode-only"
+       alt="VEP Onset, Topography"
+       width="85%">
+  <img src="Images/VEPOnset/VEPOnset_Topo_DarkMode.svg#gh-dark-mode-only"
+       alt="VEP Onset, Topography"
+       width="85%">
+</p>
+
+---
+
+## Visual Pattern-Reversal Paradigm (VEPReversal)
+
+A checkerboard pattern is shown for 500 ms, then replaced by its contrast-inverted version for another 500 ms, before returning to the original, and so on. Since one full cycle (500 ms + 500 ms) takes 1 second, this is commonly known as 1 Hz pattern-reversal VEP. The image below illustrates one such reversal.
+
+<p align="center">
+  <img src="Images/VEPReversal/VEPReversal_Paradigm_LightMode.png#gh-light-mode-only"
+       alt="VEP Reversal, Paradigm"
+       width="70%">
+  <img src="Images/VEPReversal/VEPReversal_Paradigm_DarkMode.png#gh-dark-mode-only"
+       alt="VEP Reversal, Paradigm"
+       width="70%">
+</p>
+
+- **Stimulus:** checkerboard pattern reversing every 500 ms (1 Hz pattern reversal)
+- **Trials:** 100 reversals
+- **ISI:** none; the checkerboard and its inverse simply alternate continuously
+- **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
+- **Epoch:** -0.1 to 0.7 s relative to each reversal
+- **Averaging:** across all 100 reversals
+
+As with the onset paradigm, the evoked potential for pattern-reversal stimuli is expected at more posterior channels, especially POz or Oz (again, Oz was not recorded in this montage). The image below shows POz, referenced against the right mastoid.
+
+<p align="center">
+  <img src="Images/VEPReversal/VEPReversal_POz_LightMode.svg#gh-light-mode-only"
+       alt="VEP Reversal, POz"
+       width="65%">
+  <img src="Images/VEPReversal/VEPReversal_POz_DarkMode.svg#gh-dark-mode-only"
+       alt="VEP Reversal, POz"
+       width="65%">
+</p>
+
+POz is again typically bipolar referenced against Fz, shown in the second image below, which again yields a clearer evoked potential. For pattern-reversal paradigms, this waveform is expected to show an N75 (negative, around 75 ms), P100 (positive, around 100 ms), and N135 (negative, around 135 ms).
+
+<p align="center">
+  <img src="Images/VEPReversal/VEPReversal_POz-Fz_LightMode.svg#gh-light-mode-only"
+       alt="VEP Reversal, POz-Fz"
+       width="65%">
+  <img src="Images/VEPReversal/VEPReversal_POz-Fz_DarkMode.svg#gh-dark-mode-only"
+       alt="VEP Reversal, POz-Fz"
+       width="65%">
+</p>
+
+Looking at the POz-Fz waveform above and the topography plot below (again referenced against the right mastoid), the N75-P100-N135 complex is clearly visible. There is also a further response starting at around 600 ms: since the pattern reverses every 500 ms, the next reversal's own P100 begins to emerge as the epoch continues past that point. This later deflection is therefore not a separate phenomenon, but simply the start of the response to the following reversal.
+
+<p align="center">
+  <img src="Images/VEPReversal/VEPReversal_Topo_LightMode.svg#gh-light-mode-only"
+       alt="VEP Reversal, Topography"
+       width="85%">
+  <img src="Images/VEPReversal/VEPReversal_Topo_DarkMode.svg#gh-dark-mode-only"
+       alt="VEP Reversal, Topography"
+       width="85%">
+</p>
+
+---
+
+## Visual Spatial Frequency Paradigm (VEPSpatialFrequency)
+
+Five checkerboards differing in spatial frequency were shown in random order for 150 ms each. The image below illustrates the different spatial frequencies used.
+
+<p align="center">
+  <img src="Images/VEPSpatialFrequency/VEPSF_Paradigm_LightMode.png#gh-light-mode-only"
+       alt="VEP Spatial Frequency, Paradigm"
+       width="90%">
+  <img src="Images/VEPSpatialFrequency/VEPSF_Paradigm_DarkMode.png#gh-dark-mode-only"
+       alt="VEP Spatial Frequency, Paradigm"
+       width="90%">
+</p>
+
+- **Stimulus:** five checkerboards of differing spatial frequency, shown in random order for 150 ms
+- **Trials:** 30 per stimulus (150 total)
+- **ISI:** 0.6-0.8 s
+- **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
+- **Epoch:** -0.1 to 0.7 s relative to stimulus onset
+- **Averaging:** across all trials, separately per spatial frequency
+
+As with the other visual paradigms, the evoked potential is expected at more posterior channels, especially POz or Oz. The image below shows POz, referenced against the right mastoid.
+
+<p align="center">
+  <img src="Images/VEPSpatialFrequency/VEPSF_POz_LightMode.svg#gh-light-mode-only"
+       alt="VEP Spatial Frequency, POz"
+       width="65%">
+  <img src="Images/VEPSpatialFrequency/VEPSF_POz_DarkMode.svg#gh-dark-mode-only"
+       alt="VEP Spatial Frequency, POz"
+       width="65%">
+</p>
+
+Applying a common average reference (CAR) instead reveals something interesting: the N100 and P200 responses increase in amplitude with increasing spatial frequency, as shown below.
+
+<p align="center">
+  <img src="Images/VEPSpatialFrequency/VEPSF_POz-CAR_LightMode.svg#gh-light-mode-only"
+       alt="VEP Spatial Frequency, POz-CAR"
+       width="65%">
+  <img src="Images/VEPSpatialFrequency/VEPSF_POz-CAR_DarkMode.svg#gh-dark-mode-only"
+       alt="VEP Spatial Frequency, POz-CAR"
+       width="65%">
+</p>
+
+This effect is highly localized to POz in the common-average-referenced topography plot below, though it would be expected at Oz as well (which was not recorded in this montage), since both channels overlie the primary visual cortex (V1). This spatial-frequency dependence of the N100/P200 amplitude is a well-known phenomenon in visual neuroscience.
+
+<p align="center">
+  <img src="Images/VEPSpatialFrequency/VEPSF_Topo_LightMode.svg#gh-light-mode-only"
+       alt="VEP Spatial Frequency, Topography"
+       width="85%">
+  <img src="Images/VEPSpatialFrequency/VEPSF_Topo_DarkMode.svg#gh-dark-mode-only"
+       alt="VEP Spatial Frequency, Topography"
+       width="85%">
+</p>
