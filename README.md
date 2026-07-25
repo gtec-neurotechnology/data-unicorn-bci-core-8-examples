@@ -2,7 +2,7 @@
 
 This repository contains a collection of EEG datasets recorded with the [Unicorn BCI Core-8](https://www.gtec.at/product/unicorn-bci-core-8-eeg-device-for-high-quality/), a wireless 8-channel EEG amplifier. The [Unicorn BCI Core-4 Headband](https://www.gtec.at/product/unicorn-bci-core-4-headband/) uses the exact same amplifier core; only the electrode count, placement, and form factor differ between the two devices.
 
-All datasets were recorded from **8 EEG channels (Fz, C3, Cz, C4, Pz, PO7, POz, PO8) at a sampling rate of 250 Hz**, with the right mastoid used as the ground (GND) electrode. The [g.SAHARA Hybrid electrodes](https://www.gtec.at/product/gsahara-hybrid-eeg-electrodes/) were used without gel, and recordings were performed in an office environment.
+All datasets were recorded from **8 EEG channels (Fz, C3, Cz, C4, Pz, PO7, POz, PO8) at a sampling rate of 250 Hz**, with the right mastoid used as both the ground (GND) and reference electrode (see [Hardware](#hardware)). The [g.SAHARA Hybrid electrodes](https://www.gtec.at/product/gsahara-hybrid-eeg-electrodes/) were used without gel, and recordings were performed in an office environment.
 
 <p align="center">
   <img src="Images/Misc/Unicorn_BCI_Core-8_LightMode.png#gh-light-mode-only"
@@ -12,6 +12,7 @@ All datasets were recorded from **8 EEG channels (Fz, C3, Cz, C4, Pz, PO7, POz, 
        alt="Electrode Montage"
        width="75%">
 </p>
+
 
 ## Contents
 
@@ -34,6 +35,7 @@ The [Unicorn BCI Core-8](https://www.gtec.at/product/unicorn-bci-core-8-eeg-devi
 - Bluetooth 5 wireless transmission
 - ±150 mV input sensitivity, >1 GΩ input impedance
 - 6+ hours of battery life
+- Combined GND/reference electrode: GND and reference are shorted internally, so a single physical electrode fulfills both roles (the right mastoid, in this dataset)
 
 They differ only in channel count and form factor:
 
@@ -133,7 +135,7 @@ At Fz, both theta and alpha (8-12 Hz) activity are present in the eyes-open and 
 - **Epoch:** -0.1 to 0.7 s relative to stimulus onset
 - **Averaging:** across all trials
 
-In auditory paradigms such as this one, the evoked potential is typically recorded at fronto-central electrodes such as Fz or Cz, referenced against the mastoid. It consists of a P1-N1-P2 complex, visible below at Fz.
+In auditory paradigms such as this one, the evoked potential is typically recorded at fronto-central electrodes such as Fz or Cz, referenced against the mastoid (the same electrode used as GND, see [Hardware](#hardware)). It consists of a P1-N1-P2 complex, visible below at Fz.
 
 <p align="center">
   <img src="Images/AEPOnset/AEP_Fz_LightMode.svg#gh-light-mode-only"
