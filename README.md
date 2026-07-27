@@ -18,6 +18,7 @@ All datasets were recorded from **8 EEG channels (Fz, C3, Cz, C4, Pz, PO7, POz, 
 
 - [Hardware](#hardware)
 - [Data Format](#data-format)
+- [Data Columns](#data-columns)
 - [Datasets](#datasets)
 - [Resting-State EEG](#resting-state-eeg)
 - [Auditory Onset Paradigm (AEPOnset)](#auditory-onset-paradigm-aeponset)
@@ -53,6 +54,22 @@ All recordings were captured using the [Unicorn BCI Core Recorder](https://githu
 
 Note: the figures throughout this repository instead use a wider 0.5-40 Hz bandpass (with the same cascading 50 Hz notch filter) for visualization. This is intentional, not a typo, and is distinct from the 0.5-30 Hz filtering applied to the preprocessed files provided.
 
+All 8 EEG channels (`EXG 1`-`EXG 8`) are expressed in **microvolts (µV)**, matching the amplifier's ±150 mV input sensitivity (i.e., a physical range of ±150,000 µV, see [Hardware](#hardware)).
+
+## Data Columns
+
+Each CSV/BDF file contains the following columns, in this order:
+
+| Column | Description |
+| --- | --- |
+| `EXG 1`-`EXG 8` | The 8 EEG channels (Fz, C3, Cz, C4, Pz, PO7, POz, PO8; see [Hardware](#hardware)), in microvolts (µV) |
+| `SATURATION` | 8-bit encoded flag indicating which EEG channel(s), if any, are in saturation (one bit per channel). None of the channels are in saturation in any of these datasets. |
+| `CNT` | Sample counter, incrementing from 1 to N over the course of the recording |
+| `BAT` | Battery level, in percent |
+| `VALID` | Validation indicator; normally 1, but drops to 0 for samples affected by data loss due to wireless transmission artifacts |
+| `DT` | Time elapsed between consecutively received blocks (bursts) of EEG data, i.e. an indicator of wireless transmission timing/gaps |
+| `TRIG` (CSV) / `Status` (BDF) | Trigger/marker channel, sent to the amplifier via UDP at the moment a stimulus was presented to the participant. Normally 0; the meaning of nonzero values is specific to each paradigm and is described in that paradigm's section below. |
+
 ## Datasets
 
 | Dataset | Description |
@@ -70,6 +87,8 @@ Note: the figures throughout this repository instead use a wider 0.5-40 Hz bandp
 ## Resting-State EEG
 
 Both the eyes-open and eyes-closed recordings are 5 minutes long. For visualization, the raw data were filtered from 0.5 to 40 Hz with a cascading 50 Hz notch filter.
+
+As these are resting-state recordings with no stimuli, the trigger channel (`TRIG`/`Status`, see [Data Columns](#data-columns)) contains no markers and remains 0 throughout.
 
 In both Example 1 plots, the trace visibly swings in at the start: this is the filter's step response, an expected transient as it settles in, not a physiological event.
 
@@ -134,6 +153,7 @@ At Fz, both theta and alpha (8-12 Hz) activity are present in the eyes-open and 
 - **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
 - **Epoch:** -0.1 to 0.7 s relative to stimulus onset
 - **Averaging:** across all trials
+- **Trigger:** `TRIG` (CSV) / `Status` (BDF) is 1 when the auditory beep was played
 
 In auditory paradigms such as this one, the evoked potential is typically recorded at fronto-central electrodes such as Fz or Cz, referenced against the mastoid (the same electrode used as GND, see [Hardware](#hardware)). It consists of a P1-N1-P2 complex, visible below at Fz.
 
@@ -178,6 +198,7 @@ In an oddball paradigm, a frequent "non-target" stimulus is interspersed with a 
 - **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
 - **Epoch:** -0.1 to 0.7 s relative to stimulus onset
 - **Averaging:** across all trials, separately for target and non-target
+- **Trigger:** `TRIG` (CSV) / `Status` (BDF) is 1 when a target beep was played, and 2 when a non-target beep was played
 
 For an oddball paradigm, the target is expected to evoke the same early P1-N1-P2 complex as the non-target, followed by a P3 (P300) that is much reduced or absent for the non-target. At Fz, this is exactly what is seen below: a clear P3 for the target that is largely missing for the non-target.
 
@@ -211,6 +232,7 @@ This P3 (P300) response for the target, and its near-absence for the non-target,
 - **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
 - **Epoch:** -0.1 to 0.7 s relative to stimulus onset
 - **Averaging:** across all trials
+- **Trigger:** `TRIG` (CSV) / `Status` (BDF) is 1 when the checkerboard was shown
 
 For pattern-onset paradigms like this one, the evoked potential is expected at more posterior and occipital channels, especially POz or Oz (Oz was not recorded in this montage), and typically consists of a C1 (positive, around 75 ms), C2 (negative, around 100 ms), and C3 (positive, around 200 ms). The image below shows POz, referenced against the right mastoid.
 
@@ -266,6 +288,7 @@ A checkerboard pattern is shown for 500 ms, then replaced by its contrast-invert
 - **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
 - **Epoch:** -0.1 to 0.7 s relative to each reversal
 - **Averaging:** across all 100 reversals
+- **Trigger:** `TRIG` (CSV) / `Status` (BDF) is 1 when the checkerboard reversed (i.e., at each switch)
 
 As with the onset paradigm, the evoked potential for pattern-reversal stimuli is expected at more posterior channels, especially POz or Oz (again, Oz was not recorded in this montage). The image below shows POz, referenced against the right mastoid.
 
@@ -321,6 +344,7 @@ Five checkerboards differing in spatial frequency were shown in random order for
 - **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
 - **Epoch:** -0.1 to 0.7 s relative to stimulus onset
 - **Averaging:** across all trials, separately per spatial frequency
+- **Trigger:** `TRIG` (CSV) / `Status` (BDF) is 1 to 5, encoding spatial frequency from lowest to highest, when the checkerboard was shown
 
 As with the other visual paradigms, the evoked potential is expected at more posterior channels, especially POz or Oz. The image below shows POz, referenced against the right mastoid.
 
