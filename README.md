@@ -23,9 +23,11 @@ All datasets were recorded from **8 EEG channels (Fz, C3, Cz, C4, Pz, PO7, POz, 
 - [Resting-State EEG](#resting-state-eeg)
 - [Auditory Onset Paradigm (AEPOnset)](#auditory-onset-paradigm-aeponset)
 - [Auditory Oddball Paradigm (AEPOddball)](#auditory-oddball-paradigm-aepoddball)
+- [Auditory Paired-Click Paradigm (AEPPairedClick)](#auditory-paired-click-paradigm-aeppairedclick)
 - [Visual Onset Paradigm (VEPOnset)](#visual-onset-paradigm-veponset)
 - [Visual Pattern-Reversal Paradigm (VEPReversal)](#visual-pattern-reversal-paradigm-vepreversal)
 - [Visual Spatial Frequency Paradigm (VEPSpatialFrequency)](#visual-spatial-frequency-paradigm-vepspatialfrequency)
+- [Motor-Related Cortical Potential Paradigm (MRCPMotorExecution)](#motor-related-cortical-potential-paradigm-mrcpmotorexecution)
 
 ## Hardware
 
@@ -78,9 +80,11 @@ Each CSV/BDF file contains the following columns, in this order:
 | [`rEEGEyesClosed`](#resting-state-eeg) | Resting-state EEG recorded during an eyes-closed condition |
 | [`AEPOnset`](#auditory-onset-paradigm-aeponset) | Auditory paradigm in which a 50 ms, 1000 Hz beep is played |
 | [`AEPOddball`](#auditory-oddball-paradigm-aepoddball) | Auditory oddball paradigm with target (50 ms, 1000 Hz) and non-target (50 ms, 500 Hz) beeps |
+| [`AEPPairedClick`](#auditory-paired-click-paradigm-aeppairedclick) | Auditory paired-click (sensory gating) paradigm with two identical clicks (S1, S2) per pair |
 | [`VEPOnset`](#visual-onset-paradigm-veponset) | Visual paradigm in which a checkerboard pattern is shown |
 | [`VEPReversal`](#visual-pattern-reversal-paradigm-vepreversal) | Classic visual pattern-reversal paradigm, checkerboard reversing at 1 Hz |
 | [`VEPSpatialFrequency`](#visual-spatial-frequency-paradigm-vepspatialfrequency) | Visual paradigm using checkerboards of varying spatial frequency |
+| [`MRCPMotorExecution`](#motor-related-cortical-potential-paradigm-mrcpmotorexecution) | Cued wrist dorsiflexion + finger flexion movements |
 
 ---
 
@@ -219,6 +223,53 @@ This P3 (P300) response for the target, and its near-absence for the non-target,
        width="85%">
   <img src="Images/AEPOddball/AEPOddball_Topo_DarkMode.svg#gh-dark-mode-only"
        alt="AEP Oddball, Topography"
+       width="85%">
+</p>
+
+---
+
+## Auditory Paired-Click Paradigm (AEPPairedClick)
+
+The paired-click paradigm (also known as the conditioning-testing or S1-S2 paradigm) is a classical measure of auditory sensory gating: two identical clicks, S1 and S2, are presented in close succession, and having just processed S1 leaves the neural generators transiently refractory, so the response to S2 is normally suppressed. This S1-S2 suppression reflects an early, pre-attentive filtering mechanism that keeps redundant input from overwhelming downstream cortical processing. The trial window below shows an example of the S1/S2 click pair used in this paradigm.
+
+<p align="center">
+  <img src="Images/AEPPairedClick/AEPPairedClick_Paradigm_LightMode.png#gh-light-mode-only"
+       alt="AEP Paired Click, Paradigm"
+       width="45%">
+  <img src="Images/AEPPairedClick/AEPPairedClick_Paradigm_DarkMode.png#gh-dark-mode-only"
+       alt="AEP Paired Click, Paradigm"
+       width="45%">
+</p>
+
+Reduced sensory gating has been studied as a marker of dysfunction in several conditions: most consistently in schizophrenia (also seen in unaffected relatives, supporting its use as a candidate endophenotype), and to a lesser extent in bipolar disorder, PTSD, and Alzheimer's disease/other dementias; it can also be transiently disrupted by sleep deprivation in healthy individuals.
+
+- **S1 (First Click):** 50 ms, 1000 Hz beep, 50 trials
+- **S2 (Second Click):** 50 ms, 1000 Hz beep, 50 trials
+- **ISI:** a fixed 0.5 s gap between the S1 and S2 onset within each pair, and a 3.7-5.7 s gap between successive pairs (i.e., from one S1 onset to the next)
+- **Filtering:** 0.5-40 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
+- **Epoch:** -0.1 to 0.7 s relative to each click onset, baseline-corrected using the 100 ms preceding stimulus onset
+- **Averaging:** across all trials, separately for S1 and S2
+- **Trigger:** `TRIG` (CSV) / `Status` (BDF) is 1 for S1 and 2 for S2
+
+At Cz, the vertex electrode at which the auditory sensory-gating response is typically most pronounced, S1 evokes the expected P50-N100-P200 complex. For S2, the same sequence of components reoccurs but is attenuated: the P50 is reduced in amplitude, the N100 is reduced and slightly delayed relative to S1, and the P200 is likewise reduced, consistent with normal sensory gating.
+
+<p align="center">
+  <img src="Images/AEPPairedClick/AEPPairedClick_Cz_LightMode.svg#gh-light-mode-only"
+       alt="AEP Paired Click, Cz"
+       width="65%">
+  <img src="Images/AEPPairedClick/AEPPairedClick_Cz_DarkMode.svg#gh-dark-mode-only"
+       alt="AEP Paired Click, Cz"
+       width="65%">
+</p>
+
+This gating of the S2 response relative to S1 is visible across the fronto-central channels Fz, C3, Cz, and C4, as shown in the topography below.
+
+<p align="center">
+  <img src="Images/AEPPairedClick/AEPPairedClick_Topo_LightMode.svg#gh-light-mode-only"
+       alt="AEP Paired Click, Topography"
+       width="85%">
+  <img src="Images/AEPPairedClick/AEPPairedClick_Topo_DarkMode.svg#gh-dark-mode-only"
+       alt="AEP Paired Click, Topography"
        width="85%">
 </p>
 
@@ -378,3 +429,63 @@ This effect is highly localized to POz in the common-average-referenced topograp
        alt="VEP Spatial Frequency, Topography"
        width="85%">
 </p>
+
+---
+
+## Motor-Related Cortical Potential Paradigm (MRCPMotorExecution)
+
+Movement-related cortical potentials (MRCPs) are slow, low-amplitude (few-µV) cortical potentials that build up around the planning and execution of a movement, generated primarily over (pre-)motor cortex. When a movement is entirely self-paced, this classically appears as a slow negative ramp beginning well before movement onset (the Bereitschaftspotential, or readiness potential). Here, movement was instead cued: two crosses shown on screen gradually rotated toward each other, and the trigger was sent at the moment they fully overlapped. Because this cue ramps up continuously and predictably rather than appearing abruptly, the exact moment of overlap could be anticipated, so movement followed the trigger with only minimal reaction delay. The image below illustrates the full trial sequence.
+
+<p align="center">
+  <img src="Images/MRCPMotorExecution/MRCP_Paradigm_LightMode.svg#gh-light-mode-only"
+       alt="MRCP Motor Execution, Paradigm"
+       width="85%">
+  <img src="Images/MRCPMotorExecution/MRCP_Paradigm_DarkMode.svg#gh-dark-mode-only"
+       alt="MRCP Motor Execution, Paradigm"
+       width="85%">
+</p>
+
+The executed movement was a wrist dorsiflexion combined with finger flexion, palm facing down, performed with minimal force to avoid introducing movement artifacts. The position was held for the duration of the HOLD phase and released as soon as the crosses were seen to fade.
+
+- **Movement:** wrist dorsiflexion + finger flexion, palm down, performed with minimal force to avoid artifacts
+- **Cue:** two crosses rotating from 45° to 90° over 2.0-3.0 s (jittered) until fully overlapping, at which point the movement trigger was sent; the position was then held for 2.0 s and released once the crosses were seen to fade
+- **Trials:** 50
+- **Filtering:** 0.3-5 Hz bandpass with a cascading 50 Hz notch filter, applied zero-phase
+- **Epoch:** -2 to 2 s relative to the movement trigger
+- **Averaging:** across all trials
+- **Trigger:** `TRIG` (CSV) / `Status` (BDF) is 1 at the moment the crosses fully overlapped, cueing movement execution
+
+At Cz, a pronounced negative deflection follows the movement trigger, consistent with the motor potential generated during movement execution, before recovering into a positive rebound accompanied by rhythmic oscillatory activity while the position was held.
+
+<p align="center">
+  <img src="Images/MRCPMotorExecution/MRCPMotorExecution_Cz_LightMode.svg#gh-light-mode-only"
+       alt="MRCP Motor Execution, Cz"
+       width="65%">
+  <img src="Images/MRCPMotorExecution/MRCPMotorExecution_Cz_DarkMode.svg#gh-dark-mode-only"
+       alt="MRCP Motor Execution, Cz"
+       width="65%">
+</p>
+
+This motor potential is largest over the central and centro-parietal channels C3, Cz, C4, and Pz, consistent with the underlying sensorimotor generators, and comparatively weak at Fz and the occipital channels, as shown in the topography below.
+
+<p align="center">
+  <img src="Images/MRCPMotorExecution/MRCPMotorExecution_Topo_LightMode.svg#gh-light-mode-only"
+       alt="MRCP Motor Execution, Topography"
+       width="85%">
+  <img src="Images/MRCPMotorExecution/MRCPMotorExecution_Topo_DarkMode.svg#gh-dark-mode-only"
+       alt="MRCP Motor Execution, Topography"
+       width="85%">
+</p>
+
+MRCPs are not exclusive to overt movement execution: motor imagery, i.e., imagining the performance of a movement without actually executing it, can elicit a similar cortical potential. The `MRCPMotorImagery` dataset was recorded using the same paradigm and timing described above, except that the participant imagined performing the wrist dorsiflexion + finger flexion movement instead of actually executing it. A similar central negative deflection following the trigger, followed by a positive rebound, can be observed here as well, as shown in the topography below.
+
+<p align="center">
+  <img src="Images/MRCPMotorImagery/MRCPMotorImagery_Topo_LightMode.svg#gh-light-mode-only"
+       alt="MRCP Motor Imagery, Topography"
+       width="85%">
+  <img src="Images/MRCPMotorImagery/MRCPMotorImagery_Topo_DarkMode.svg#gh-dark-mode-only"
+       alt="MRCP Motor Imagery, Topography"
+       width="85%">
+</p>
+
+Because MRCPs are very low-amplitude, low-frequency (0.3-5 Hz) potentials, they are considerably more susceptible to slow baseline drift, motion artifacts, and impedance instability than the higher-frequency evoked potentials elsewhere in this repository. Obtaining a clean MRCP recording therefore requires extra care in skin preparation and electrode contact quality, particularly when using dry electrodes such as the g.SAHARA electrodes used throughout this dataset (see [Hardware](#hardware)).
