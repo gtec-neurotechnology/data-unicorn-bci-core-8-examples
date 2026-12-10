@@ -28,6 +28,7 @@ All datasets were recorded from **8 EEG channels (Fz, C3, Cz, C4, Pz, PO7, POz, 
 - [Visual Pattern-Reversal Paradigm (VEPReversal)](#visual-pattern-reversal-paradigm-vepreversal)
 - [Visual Spatial Frequency Paradigm (VEPSpatialFrequency)](#visual-spatial-frequency-paradigm-vepspatialfrequency)
 - [Motor-Related Cortical Potential Paradigm (MRCPMotorExecution)](#motor-related-cortical-potential-paradigm-mrcpmotorexecution)
+- [License](#license)
 
 ## Hardware
 
@@ -489,3 +490,13 @@ MRCPs are not exclusive to overt movement execution: motor imagery, i.e., imagin
 </p>
 
 Because MRCPs are very low-amplitude, low-frequency (0.3-5 Hz) potentials, they are considerably more susceptible to slow baseline drift, motion artifacts, and impedance instability than the higher-frequency evoked potentials elsewhere in this repository. Obtaining a clean MRCP recording therefore requires extra care in skin preparation and electrode contact quality, particularly when using dry electrodes such as the g.SAHARA electrodes used throughout this dataset (see [Hardware](#hardware)).
+
+---
+
+## License
+
+This dataset is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** license. See the [LICENSE](LICENSE) file or <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
+
+- **Attribution:** you must give appropriate credit to the source of the data (g.tec medical engineering GmbH, Unicorn BCI Core-8 EEG Datasets), provide a link to the license, and indicate if changes were made.
+- **NonCommercial:** the data may not be used for commercial purposes.
+- **ShareAlike:** derivative works must be shared under the same license.
