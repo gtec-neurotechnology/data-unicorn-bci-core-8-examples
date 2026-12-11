@@ -46,11 +46,11 @@ They differ only in channel count and form factor:
 - **Unicorn BCI Core-8**: 8-channel amplifier (23 g), compatible with hybrid dry/wet electrodes (g.SAHARA) as well as gold-cup electrodes, ~2.7 h full USB charge
 - **Unicorn BCI Core-4 Headband**: 4-channel, gel-free headband with dry electrodes positioned over the parietal region for fast, comfortable setup.
 
-Full technical details, assembly instructions, electrode information, and safety notes are available in the official [Unicorn BCI Core-8 user manual](https://github.com/unicorn-bi/Unicorn-BCI-Core-8).
+Full technical details, assembly instructions, electrode information, and safety notes are available in the official [Unicorn BCI Core-8 user manual](https://github.com/gtec-neurotechnology/unicorn-bci-core-8).
 
 ## Data Format
 
-All recordings were captured using the [Unicorn BCI Core Recorder](https://github.com/unicorn-bi/Unicorn-BCI-Core-Recorder) and are provided in both **CSV** and **BDF** file formats, each available as:
+All recordings were captured using the [Unicorn BCI Core Recorder](https://github.com/gtec-neurotechnology/unicorn-bci-core-recorder) and are provided in both **CSV** and **BDF** file formats, each available as:
 
 - **Raw**: no filtering applied; signals are DC-coupled.
 - **Preprocessed**: digitally filtered using a 0.5-30 Hz bandpass filter and a cascading 50 Hz notch filter.
